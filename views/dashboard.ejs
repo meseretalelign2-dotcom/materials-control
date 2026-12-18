@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Materials Control</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="/dashboard">Materials Control</a>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/dashboard">Dashboard</a>
+        <a class="nav-link" href="/materials">Materials</a>
+        <a class="nav-link" href="/history">History</a>
+        <span class="nav-link text-info"><%= username %></span>
+        <a class="nav-link" href="/logout">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2>Dashboard</h2>
+    <div class="row mb-4">
+      <div class="col-md-4">
+        <div class="card text-bg-primary">
+          <div class="card-body">
+            <h5>Total Materials</h5>
+            <h2><%= totalMaterials %></h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h4>Low Stock Alerts</h4>
+    <% if (lowStock.length > 0) { %>
+      <table class="table table-striped">
+        <thead><tr><th>Name</th><th>Quantity</th><th>Min Stock</th><th>Unit</th></tr></thead>
+        <tbody>
+          <% lowStock.forEach(m => { %>
+            <tr class="table-warning">
+              <td><%= m.name %></td>
+              <td><%= m.quantity %></td>
+              <td><%= m.min_stock %></td>
+              <td><%= m.unit %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } else { %>
+      <p class="text-success">No low stock items.</p>
+    <% } %>
+
+    <h4 class="mt-4">Recent Transactions</h4>
+    <table class="table table-sm">
+      <thead><tr><th>Date</th><th>Material</th><th>Type</th><th>Qty</th><th>Admin</th></tr></thead>
+      <tbody>
+        <% recent.forEach(t => { %>
+          <tr>
+            <td><%= t.created_at.substring(0, 19) %></td>
+            <td><%= t.material_name %></td>
+            <td><span class="badge bg-<%= t.type === 'IN' ? 'success' : 'danger' %>"><%= t.type %></span></td>
+            <td><%= t.quantity %></td>
+            <td><%= t.admin_username %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
